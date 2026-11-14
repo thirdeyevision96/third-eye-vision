@@ -22,7 +22,7 @@ export default function Button({
 
   const Component = href
     ? isInternalRoute
-      ? motion(Link)
+      ? motion.create(Link)
       : motion.a
     : motion.button
 

@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { Link, NavLink } from "react-router-dom";
 import {
   X,
   ArrowLeft,
@@ -27,6 +28,9 @@ export default function GalleryGrid() {
 
   const [selectedIndex, setSelectedIndex] =
     useState(null)
+
+  const galleryGridRef = useRef(null);
+  const previousCategoryRef = useRef(activeCategory);
 
   /*
   |--------------------------------------------------------------------------
@@ -97,6 +101,19 @@ export default function GalleryGrid() {
     setVisibleCount(INITIAL_VISIBLE)
     setSelectedIndex(null)
   }, [activeCategory])
+
+  useEffect(() => {
+    if (previousCategoryRef.current === activeCategory) {
+      return;
+    }
+
+    previousCategoryRef.current = activeCategory;
+
+    galleryGridRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  }, [activeCategory]);
 
   /*
   |--------------------------------------------------------------------------
@@ -414,155 +431,97 @@ export default function GalleryGrid() {
 
   return (
     <>
-      <section className="bg-charcoal-950 py-14 sm:py-16 lg:py-20">
-        <Container>
-          {/* -------------------------------------------------------------- */}
-          {/* FILTERS */}
-          {/* -------------------------------------------------------------- */}
+      <div ref={galleryGridRef}>
+        <section id='gallery' className="bg-charcoal-950 py-14 sm:py-16 lg:py-20">
+          <Container>
+            {/* -------------------------------------------------------------- */}
+            {/* FILTERS */}
+            {/* -------------------------------------------------------------- */}
 
-          <div
-  className="
-    sticky
-    hide-scrollbar
-    top-[72px]
-    z-[40]
-    -mx-4
-    mb-8
-    border-y
-    border-gold-400/10
-    bg-charcoal-950/95
-    px-4
-    py-3
-    backdrop-blur-md
-    sm:top-[80px]
-    sm:-mx-0
-    sm:mb-10
-    sm:border-y-0
-    sm:bg-transparent
-    sm:px-0
-    sm:py-0
-    sm:backdrop-blur-none
-  "
->
-  <div
-    className="
-      hide-scrollbar
-      overflow-x-auto
-      overscroll-x-contain
-    "
-  >
-    <div
-      className="
-        flex
-        w-max
-        gap-2
-        sm:w-auto
-        sm:flex-wrap
-        sm:justify-center
-        sm:gap-3
-        bg-ivory-300
-        rounded-full
-        p-2
-      "
-    >
-      {galleryCategories.map((category) => {
-        const isActive =
-          activeCategory === category.slug
+            <div className="sticky hide-scrollbar top-[72px] z-[10] -mx-4 mb-8 border-y border-gold-400/10 bg-charcoal-950/95 px-4 py-3 backdrop-blur-md sm:top-[80px] sm:-mx-0 sm:mb-10 sm:border-y-0 sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
+              <div className="hide-scrollbar overflow-x-auto overscroll-x-contain">
+                <div className="flex w-max gap-2 sm:w-auto sm:flex-wrap sm:justify-center sm:gap-3 bg-ivory-300 rounded-full p-2">
+                  {galleryCategories.map((category) => {
+                    const isActive =
+                    activeCategory === category.slug
 
-        return (
-          <button
-            key={category.slug}
-            type="button"
-            onClick={() => {
-              setActiveCategory(category.slug)
-            }}
-            className={`
-              shrink-0
-              whitespace-nowrap
-              border
-              px-4
-              py-2.5
-              text-[9px]
-              font-semibold
-              uppercase
-              tracking-[0.22em]
-              transition-all
-              duration-300
-              sm:px-5
-              rounded-full
-              text-charcoal-700
-              ${
-                isActive
-                  ? `
-                    border-gold-400
-                    bg-gold-400
-                    text-charcoal-950
-                  `
-                  : `
-                    border-gold-400/30
-                    text-ivory/60
-                    hover:border-gold-400/70
-                    hover:text-gold-300
-                  `
-              }
-            `}
-          >
-            {category.name}
-          </button>
-        )
-      })}
-    </div>
-  </div>
-</div>
-
-          {/* -------------------------------------------------------------- */}
-          {/* LOADING */}
-          {/* -------------------------------------------------------------- */}
-
-          {loading && (
-            <div className="flex min-h-[350px] items-center justify-center">
-              <div className="text-center">
-                <div className="mx-auto h-px w-16 bg-gold-400" />
-
-                <p className="mt-5 text-[9px] font-semibold uppercase tracking-[0.3em] text-gold-300">
-                  Loading Gallery
-                </p>
+                    return (
+                      <button
+                        key={category.slug}
+                        type="button"
+                        onClick={() => {
+                          setActiveCategory(category.slug)
+                        }}
+                        className={
+                          `shrink-0 whitespace-nowrap border px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.22em] transition-all duration-300 sm:px-5 rounded-full text-charcoal-700
+                          ${
+                            isActive
+                              ? `
+                                border-gold-400
+                                bg-gold-400
+                                text-charcoal-950
+                              `
+                              : `
+                                border-gold-400/30
+                                text-ivory/60
+                                hover:border-gold-400/70
+                                hover:text-gold-300
+                              `
+                          }
+                        `}
+                      >
+                        {category.name}
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
             </div>
-          )}
 
-          {/* -------------------------------------------------------------- */}
-          {/* ERROR */}
-          {/* -------------------------------------------------------------- */}
+            {/* -------------------------------------------------------------- */}
+            {/* LOADING */}
+            {/* -------------------------------------------------------------- */}
 
-          {error && !loading && (
-            <div className="flex min-h-[350px] items-center justify-center">
-              <div className="text-center">
-                <p className="text-sm text-ivory/60">
-                  {error}
-                </p>
+            {loading && (
+              <div className="flex min-h-[350px] items-center justify-center">
+                <div className="text-center">
+                  <div className="mx-auto h-px w-16 bg-gold-400" />
 
-                <p className="mt-2 text-[9px] uppercase tracking-[0.2em] text-gold-400/70">
-                  Please try again
-                </p>
+                  <p className="mt-5 text-[9px] font-semibold uppercase tracking-[0.3em] text-gold-300">
+                    Loading Gallery
+                  </p>
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {/* -------------------------------------------------------------- */}
-          {/* GALLERY */}
-          {/* -------------------------------------------------------------- */}
+            {/* -------------------------------------------------------------- */}
+            {/* ERROR */}
+            {/* -------------------------------------------------------------- */}
 
-          {!loading &&
-            !error &&
-            visibleImages.length > 0 && (
-              <>
-                <div className="flex items-start gap-[5px]">
-                  {masonryColumns.map(
-                    (
-                      column,
-                      columnIndex
-                    ) => (
+            {error && !loading && (
+              <div className="flex min-h-[350px] items-center justify-center">
+                <div className="text-center">
+                  <p className="text-sm text-ivory/60">
+                    {error}
+                  </p>
+
+                  <p className="mt-2 text-[9px] uppercase tracking-[0.2em] text-gold-400/70">
+                    Please try again
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* -------------------------------------------------------------- */}
+            {/* GALLERY */}
+            {/* -------------------------------------------------------------- */}
+
+            {!loading &&
+              !error &&
+              visibleImages.length > 0 && (
+                <>
+                  <div className="scroll-mt-[160px] flex items-start gap-[5px]">
+                    {masonryColumns.map((column,columnIndex) => (
                       <div
                         key={columnIndex}
                         className="flex min-w-0 flex-1 flex-col gap-[5px]"
@@ -581,86 +540,120 @@ export default function GalleryGrid() {
                           )
                         )}
                       </div>
-                    )
-                  )}
-                </div>
-
-                {/* -------------------------------------------------------- */}
-                {/* LOAD MORE */}
-                {/* -------------------------------------------------------- */}
-
-                {visibleCount <
-                  filteredImages.length && (
-                  <div className="mt-12 flex justify-center">
-                    <button
-                      type="button"
-                      onClick={
-                        handleLoadMore
-                      }
-                      className="
-                        group
-                        inline-flex
-                        items-center
-                        gap-3
-                        border
-                        border-gold-400/50
-                        px-7
-                        py-3.5
-                        text-[9px]
-                        font-semibold
-                        uppercase
-                        tracking-[0.25em]
-                        text-gold-300
-                        transition-all
-                        duration-300
-                        hover:bg-gold-400
-                        hover:text-charcoal-950
-                      "
-                    >
-                      <Plus
-                        size={15}
-                        strokeWidth={1.5}
-                        className="
-                          transition-transform
-                          duration-300
-                          group-hover:rotate-90
-                        "
-                      />
-
-                      Load More
-                    </button>
+                    ))}
                   </div>
-                )}
 
-                {/* -------------------------------------------------------- */}
-                {/* IMAGE COUNT */}
-                {/* -------------------------------------------------------- */}
+                  {/* -------------------------------------------------------- */}
+                  {/* LOAD MORE */}
+                  {/* -------------------------------------------------------- */}
+                  {visibleCount <
+                    filteredImages.length && (
+                    <div className="mt-12 flex justify-center">
+                      <button
+                        type="button"
+                        onClick={
+                          handleLoadMore
+                        }
+                        className="
+                          group
+                          inline-flex
+                          items-center
+                          gap-3
+                          border
+                          border-gold-400/50
+                          px-7
+                          py-3.5
+                          text-[9px]
+                          font-semibold
+                          uppercase
+                          tracking-[0.25em]
+                          text-gold-300
+                          transition-all
+                          duration-300
+                          hover:bg-gold-400
+                          hover:text-charcoal-950
+                        "
+                      >
+                        <Plus
+                          size={15}
+                          strokeWidth={1.5}
+                          className="
+                            transition-transform
+                            duration-300
+                            group-hover:rotate-90
+                          "
+                        />
+                        Load More
+                      </button>
+                    </div>
+                  )}
 
-                <p className="mt-5 text-center text-[9px] uppercase tracking-[0.2em] text-ivory/30">
-                  Showing{' '}
-                  {visibleImages.length}{' '}
-                  of{' '}
-                  {filteredImages.length}{' '}
-                  images
-                </p>
-              </>
-            )}
+                  {/* -------------------------------------------------------- */}
+                  {/* IMAGE COUNT */}
+                  {/* -------------------------------------------------------- */}
+                  <p className="mt-5 text-center text-[9px] uppercase tracking-[0.2em] text-ivory/30">
+                    Showing{' '}
+                    {visibleImages.length}{' '}
+                    of{' '}
+                    {filteredImages.length}{' '}
+                    images
+                  </p>
+                </>
+              )
+            }
 
-          {/* -------------------------------------------------------------- */}
-          {/* EMPTY */}
-          {/* -------------------------------------------------------------- */}
+            {/* -------------------------------------------------------------- */}
+            {/* EMPTY */}
+            {/* -------------------------------------------------------------- */}
 
-          {!loading &&
-            !error &&
-            visibleImages.length === 0 && (
-              <div className="flex min-h-[300px] items-center justify-center">
-                <p className="text-xs uppercase tracking-[0.25em] text-ivory/40">
-                  No images found
-                </p>
-              </div>
-            )}
-        </Container>
-      </section>
+            {!loading &&
+              !error &&
+              visibleImages.length === 0 && (
+                <div className="flex min-h-[300px] items-center justify-center">
+                  <p className="text-xs uppercase tracking-[0.25em] text-ivory/40">
+                    No images found
+                  </p>
+                </div>
+              )
+            }
+          </Container>
+        </section>
+
+
+        <div className="mt-12 flex justify-center">
+          <NavLink
+            to="https://instagram.com/thirdeyevision96"
+            target="_blank"
+            type="button"
+            onClick={
+              handleLoadMore
+            }
+            className="
+              group
+              inline-flex
+              items-center
+              gap-3
+              border
+              border-gold-400/50
+              px-7
+              py-3.5
+              mb-10
+              text-[9px]
+              font-semibold
+              uppercase
+              tracking-[0.25em]
+              text-gold-300
+              transition-all
+              duration-300
+              hover:bg-gold-400
+              hover:text-charcoal-950
+            "
+          >
+            View More on Instagram
+          </NavLink>
+        </div>
+      </div>
+
 
       {/* ================================================================== */}
       {/* FULLSCREEN VIEWER */}
@@ -707,59 +700,6 @@ export default function GalleryGrid() {
                 sm:top-[80px]
               "
             >
-              {/* ---------------------------------------------------------- */}
-              {/* VIEWER HEADER */}
-              {/* ---------------------------------------------------------- */}
-
-              {/* <div
-                className="
-                  flex
-                  h-[58px]
-                  shrink-0
-                  items-center
-                  justify-between
-                  border-b
-                  border-gold-400/20
-                  px-5
-                  sm:px-8
-                "
-              >
-                <div>
-                  <p className="text-[8px] uppercase tracking-[0.3em] text-gold-400">
-                    Our Gallery
-                  </p>
-
-                  <p className="mt-1 text-xs text-ivory/60">
-                    {selectedImage.title}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={closeViewer}
-                  aria-label="Close image viewer"
-                  className="
-                    flex
-                    h-9
-                    w-9
-                    items-center
-                    justify-center
-                    rounded-full
-                    border
-                    border-gold-400/40
-                    text-gold-300
-                    transition-all
-                    duration-300
-                    hover:bg-gold-400
-                    hover:text-charcoal-950
-                  "
-                >
-                  <X
-                    size={17}
-                    strokeWidth={1.5}
-                  />
-                </button>
-              </div> */}
 
               {/* ---------------------------------------------------------- */}
               {/* IMAGE */}
@@ -909,39 +849,38 @@ export default function GalleryGrid() {
                   />
                 </button>
 
-<div
-                className="
-                  absolute
-                  right-[1rem]
-                "
-              >
-                <button
-                  type="button"
-                  onClick={closeViewer}
-                  aria-label="Close image viewer"
+                <div
                   className="
-                    flex
-                    h-9
-                    w-9
-                    items-center
-                    justify-center
-                    rounded-full
-                    border
-                    border-gold-400/40
-                    text-gold-300
-                    transition-all
-                    duration-300
-                    hover:bg-gold-400
-                    hover:text-charcoal-950
+                    absolute
+                    right-[1rem]
                   "
                 >
-                  <X
-                    size={17}
-                    strokeWidth={1.5}
-                  />
-                </button>
-              </div>
-                
+                  <button
+                    type="button"
+                    onClick={closeViewer}
+                    aria-label="Close image viewer"
+                    className="
+                      flex
+                      h-9
+                      w-9
+                      items-center
+                      justify-center
+                      rounded-full
+                      border
+                      border-gold-400/40
+                      text-gold-300
+                      transition-all
+                      duration-300
+                      hover:bg-gold-400
+                      hover:text-charcoal-950
+                    "
+                  >
+                    <X
+                      size={17}
+                      strokeWidth={1.5}
+                    />
+                  </button>
+                </div>
               </div>
             </div>
           </motion.div>

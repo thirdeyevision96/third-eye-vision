@@ -2,25 +2,29 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { Star, Quote } from 'lucide-react'
 import Container from '../commonComponents/Container'
 
+import ajiteshSakshi from '../../assets/ajitesh-sakshi.png'
+import arpitaNirbhay from '../../assets/arpita-nirbhay.png'
+import arpitChetna from '../../assets/arpit-chetna.png'
+
 const testimonials = [
   {
-    name: 'Riya & Rohan',
+    name: 'Ajitesh & Sakshi',
     event: 'Wedding Celebration',
-    avatar: '/assets/wedding-photography.jpg',
+    avatar: `${ajiteshSakshi}`,
     review:
       'Third Eye Vision made our wedding unforgettable. Every emotion, every laugh and every little detail was captured beautifully.',
   },
   {
-    name: 'Aman & Priya',
+    name: 'Arpita & Nirbhay',
     event: 'Wedding & Reception',
-    avatar: '/assets/pre-wedding.jpg',
+    avatar: `${arpitaNirbhay}`,
     review:
       'Professional, creative and incredibly easy to work with. The photographs feel timeless and bring us right back to the day.',
   },
   {
     name: 'Neha & Kunal',
     event: 'Destination Wedding',
-    avatar: '/assets/other-events.jpg',
+    avatar: `${arpitChetna}`,
     review:
       'The final collection tells our story exactly as we remember it — full of warmth, joy and genuine moments we will treasure forever.',
   },
@@ -90,6 +94,7 @@ export default function Testimonials() {
                       alt={`${testimonial.name} avatar`}
                       className="h-full w-full rounded-full object-cover transition duration-700 group-hover:scale-110"
                     />
+                    
                   </div>
                   <div>
                     <h3 className="font-editorial text-xl text-ivory">{testimonial.name}</h3>

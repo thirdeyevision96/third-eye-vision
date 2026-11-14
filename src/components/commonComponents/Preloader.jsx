@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import Logo from '../../assets/tev-logo2.png'
+import Logo from '../../assets/tev-logo.png'
 
 export default function Preloader({ onComplete }) {
   const reduceMotion = useReducedMotion()

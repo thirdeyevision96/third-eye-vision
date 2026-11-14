@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Facebook, Instagram, Mail, MapPin, Phone, Youtube } from 'lucide-react'
 import Container from './Container'
-import Logo from '../../assets/tev-logo2.png'
+import Logo from '../../assets/tev-logo.png'
 import { NavLink } from 'react-router-dom'
 
 const footerLinks = [
@@ -65,7 +65,7 @@ export default function Footer() {
             <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-gold">Get In Touch</p>
 
             <div className="mt-6 space-y-5">
-              <a href="tel:+910000000000" className="group flex items-start gap-4 text-sm text-white/65 transition-colors hover:text-ivory">
+              <a href="tel:+917985584334" className="group flex items-start gap-4 text-sm text-white/65 transition-colors hover:text-ivory">
                 <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 text-gold transition-colors group-hover:border-gold/50">
                   <Phone className="h-4 w-4" />
                 </span>

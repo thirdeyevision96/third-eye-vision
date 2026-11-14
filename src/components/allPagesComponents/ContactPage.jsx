@@ -5,26 +5,6 @@ import ContactInfo from '../contactComponents/ContactInfo'
 import ContactForm from '../contactComponents/ContactForm'
 import ContactStudioLocation from '../contactComponents/ContactStudioLocation'
 
-
-// export default function ContactPage() {
-//   return (
-//     <div className="min-h-screen bg-charcoal-950 text-ivory">
-//       <Navbar />
-
-//       <main>
-        
-//       </main>
-
-//       <Footer />
-//     </div>
-//   )
-// }
-
-// import ContactHero from '../components/ContactHero'
-// import ContactInfo from '../components/ContactInfo'
-// import ContactForm from '../components/ContactForm'
-// import StudioLocation from '../components/StudioLocation'
-
 export default function ContactPage() {
   return (
     <div className="min-h-screen bg-charcoal-950 text-ivory">

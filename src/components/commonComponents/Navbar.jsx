@@ -5,14 +5,15 @@ import { Link, NavLink } from "react-router-dom";
 
 import Button from "../commonComponents/Button";
 import Container from "../commonComponents/Container";
-import Logo from "../../assets/tev-logo2.png";
+import Logo from "../../assets/tev-logo.png";
 
 const links = [
   { name: "Home", path: "/" },
   { name: "About Us", path: "/about" },
-  { name: "Services", path: "/services" },
+  { name: "Package", path: "/package" },
   { name: "Gallery", path: "/gallery" },
   { name: "Deliverables", path: "/deliverables" },
+  { name: "Pricing", path: "/pricing" },
   { name: "Policy", path: "/policy" },
   { name: "Contact", path: "/contact" },
 ];
@@ -52,6 +53,15 @@ export default function Navbar() {
             : "bg-transparent"
         }`}
       >
+
+        <div
+        className="
+          absolute inset-0 -z-10
+          bg-gradient-to-b
+          from-charcoal-950 via-charcoal-950/50 to-transparent
+          lg:hidden
+        "
+      />
         <Container className="flex h-[74px] items-center justify-between gap-8">
           
           {/* Logo */}
@@ -87,11 +97,11 @@ export default function Navbar() {
                 {link.name}
 
                 <span
-                  className={({ isActive }) =>
-                    `absolute bottom-0 left-0 h-px bg-gold-400 transition-all duration-300 ${
-                      isActive ? "w-full" : "w-0 group-hover:w-full"
-                    }`
-                  }
+                  className={`absolute bottom-0 left-0 h-px bg-gold-400 transition-all duration-300 ${
+                    window.location.pathname === link.path
+                      ? "w-full"
+                      : "w-0 group-hover:w-full"
+                  }`}
                 />
               </NavLink>
             ))}

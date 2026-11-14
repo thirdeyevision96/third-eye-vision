@@ -1,6 +1,9 @@
 import { motion } from 'framer-motion'
-import { CalendarDays, Gift, Sparkles, ArrowRight } from 'lucide-react'
+import { CalendarDays, Gift, Sparkles, ArrowRight, PhoneCall, ArrowUpRight, Package } from 'lucide-react'
+// import { PhoneCall, ArrowUpRight } from "lucide-react";
 import { NavLink } from 'react-router-dom'
+
+import allImages from '../../data/allImages'
 
 const benefits = [
   {
@@ -61,9 +64,14 @@ export default function OfferZone() {
           className="group relative min-h-[430px] overflow-hidden sm:min-h-[520px] lg:min-h-[690px]"
         >
           <img
-            src="/assets/wedding-photography.jpg"
+            src={allImages.homeImages.weddingPhotography || allImages.defaultImages.defaultImage}
             alt="Indian wedding couple photographed in warm cinematic light"
             className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]"
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = allImages.defaultImages.defaultImage;
+            }}
+            style={{ objectPosition: 'center' }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/35 via-transparent to-charcoal-950/5" />
 
@@ -125,14 +133,70 @@ export default function OfferZone() {
             ))}
           </motion.div>
 
-          <motion.div variants={fadeUp} transition={{ duration: 0.6 }} className="relative z-10 mt-8">
+          <motion.div variants={fadeUp} transition={{ duration: 0.6 }} 
+            className="
+              relative z-10 mt-8 
+              flex flex-col gap-3 
+              sm:flex-row sm:justify-between
+            "
+          >
             <NavLink
               to="/services"
-              className="group inline-flex items-center gap-3 border-b border-charcoal-950/30 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-charcoal-950 transition-colors hover:border-gold-600 hover:text-gold-700"
+              className="
+              group inline-flex items-center justify-center gap-3
+                border border-[#B99252]
+                bg-[#0B0F0E] px-7 py-3.5
+                text-sm font-medium tracking-wide
+                text-[#F6EBD2]
+                transition-all duration-300
+                hover:bg-ivory-300
+                hover:text-[#0B0F0E]
+                hover:shadow-lg hover:shadow-[#B99252]/20
+                rounded-full
+              "
             >
+              <Package
+                size={17}
+                className="text-[#D5B574] transition-colors duration-300
+                group-hover:text-[#0B0F0E]"
+              />
               <span>Check Our Packages</span>
-              <ArrowRight size={15} strokeWidth={1.5} className="transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowUpRight
+                size={16}
+                className="transition-transform duration-300
+                group-hover:-translate-y-0.5
+                group-hover:translate-x-0.5"
+              />
             </NavLink>
+
+            <a
+              href="tel:+917985584334"
+              className="
+                group inline-flex items-center justify-center gap-3
+                border border-[#B99252]
+                bg-[#0B0F0E] px-7 py-3.5
+                text-sm font-medium tracking-wide
+                text-[#F6EBD2]
+                transition-all duration-300
+                hover:bg-ivory-300
+                hover:text-[#0B0F0E]
+                hover:shadow-lg hover:shadow-[#B99252]/20
+                rounded-full
+              "
+            >
+              <PhoneCall
+                size={17}
+                className="text-[#D5B574] transition-colors duration-300
+                group-hover:text-[#0B0F0E]"
+              />
+              <span>Call Me Now</span>
+              <ArrowUpRight
+                size={16}
+                className="transition-transform duration-300
+                group-hover:-translate-y-0.5
+                group-hover:translate-x-0.5"
+              />
+            </a>            
           </motion.div>
 
           <div className="pointer-events-none absolute bottom-8 right-7 hidden select-none font-editorial text-[120px] leading-none text-charcoal-950/[0.025] sm:block lg:right-14 lg:text-[180px]">

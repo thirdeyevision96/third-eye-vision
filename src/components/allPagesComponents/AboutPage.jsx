@@ -2,6 +2,7 @@ import Navbar from '../commonComponents/Navbar'
 import Footer from '../commonComponents/Footer'
 
 import AboutHero from '../aboutComponents/AboutHero'
+import AboutMe from '../aboutComponents/AboutMe'
 import AboutMore from "../aboutComponents/AboutMore"
 
 
@@ -12,6 +13,7 @@ export default function AboutPage() {
 
       <main>
         <AboutHero />
+        <AboutMe />
         <AboutMore />
         
       </main>

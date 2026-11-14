@@ -1,11 +1,14 @@
 import { motion } from 'framer-motion'
 import Container from '../commonComponents/Container'
-import ServiceCard from './ServicesCard'
-import { services } from '../../data/servicesData'
+import PricingCard from './PricingCard'
+import { pricing } from '../../data/pricingData'
 
-export default function ServiceGrid() {
+export default function PricingGrid() {
   return (
-    <section className="bg-charcoal-950 py-20 sm:py-24 lg:py-28">
+    <section 
+      id='ourPricing'
+      className="bg-charcoal-950 py-20 sm:py-24 lg:py-28"
+    >
       <Container>
 
         {/* SECTION HEADING */}
@@ -33,7 +36,7 @@ export default function ServiceGrid() {
           </p>
 
           <h2 className="mt-4 font-display text-4xl leading-none text-ivory sm:text-5xl lg:text-6xl">
-            Our Services
+            Our Pricing
           </h2>
 
           <div className="mx-auto mt-6 h-px w-12 bg-gold-500" />
@@ -43,12 +46,12 @@ export default function ServiceGrid() {
           </p>
         </motion.div>
 
-        {/* SERVICE CARDS */}
+        {/* PRICING CARDS */}
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((service) => (
-            <ServiceCard
-              key={service.number}
-              {...service}
+          {pricing.map((pricing) => (
+            <PricingCard
+              key={pricing.number}
+              {...pricing}
             />
           ))}
         </div>

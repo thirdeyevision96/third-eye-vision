@@ -1,131 +1,285 @@
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Camera, Clapperboard, Heart, PlayCircle } from 'lucide-react'
+import { ArrowUpRight} from 'lucide-react'
+
 import Container from '../commonComponents/Container'
 import Button from '../commonComponents/Button'
-import HomeHero from '../../assets/home-hero.png'
 
-const services = [
-  { label: 'Photo & Video', icon: Camera },
-  { label: 'Drone Coverage', icon: PlayCircle },
-  { label: 'Cinematic Films', icon: Clapperboard },
-  { label: 'Personal Touch', icon: Heart },
-]
+import allImages from '../../data/allImages'
 
 export default function Hero() {
   const reduced = useReducedMotion()
 
-  const reveal = (delay = 0) => ({
+  const reveal = (delay) => ({
     initial: reduced ? false : { opacity: 0, y: 26 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] },
+    transition: {
+      delay: reduced ? 0 : delay,
+      duration: reduced ? 0 : 0.8,
+      ease: [0.22, 1, 0.36, 1],
+    },
   })
 
-  return (
-    <section id="home" className="relative isolate min-h-[100svh] overflow-hidden bg-charcoal-950 text-ivory-100">
-      <motion.div
-        aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-cover bg-center"
-        style={{ backgroundImage: `url('${HomeHero}')` }}
-        initial={reduced ? false : { scale: 1.08 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
+const defaultImage = allImages.defaultImages.defaultImage;
+
+const getHeroImage = () => {
+  if (typeof window === "undefined") {
+    return defaultImage;
+  }
+
+  if (window.matchMedia("(max-width: 767px)").matches) {
+    return allImages.homeImages.mobileHomeHeroImage || defaultImage;
+  }
+
+  if (window.matchMedia("(max-width: 1023px)").matches) {
+    return allImages.homeImages.tabletHomeHeroImage || defaultImage;
+  }
+
+  return allImages.homeImages.laptopHomeHeroImage || defaultImage;
+};
+
+const [heroImage, setHeroImage] = useState(getHeroImage);
+
+useEffect(() => {
+  const mobileQuery = window.matchMedia("(max-width: 767px)");
+  const tabletQuery = window.matchMedia(
+    "(min-width: 768px) and (max-width: 1023px)"
+  );
+
+  const updateImage = () => {
+    let selectedImage;
+
+    if (mobileQuery.matches) {
+      selectedImage =
+        allImages.homeImages.mobileHomeHeroImage || defaultImage;
+    } else if (tabletQuery.matches) {
+      selectedImage =
+        allImages.homeImages.tabletHomeHeroImage || defaultImage;
+    } else {
+      selectedImage =
+        allImages.homeImages.laptopHomeHeroImage || defaultImage;
+    }
+
+    setHeroImage(selectedImage);
+  };
+
+  mobileQuery.addEventListener("change", updateImage);
+  tabletQuery.addEventListener("change", updateImage);
+
+  return () => {
+    mobileQuery.removeEventListener("change", updateImage);
+    tabletQuery.removeEventListener("change", updateImage);
+  };
+}, [defaultImage]);
+
+const [fallbackUsed, setFallbackUsed] = useState(false);
+
+useEffect(() => {
+  setFallbackUsed(false);
+}, [heroImage]);
+
+const handleImageError = () => {
+  if (!fallbackUsed && heroImage !== defaultImage) {
+    setFallbackUsed(true);
+    setHeroImage(defaultImage);
+  }
+};
+
+  
+return (
+  <section
+    id="home"
+    className="
+      relative isolate overflow-hidden
+      bg-charcoal-950 text-ivory-100
+      min-h-[100svh] 
+    "
+  >
+
+    {/* HERO IMAGE */}
+    <motion.div
+      aria-hidden="true"
+      className="absolute inset-0 -z-20"
+      initial={reduced ? false : { scale: 1.08 }}
+      animate={{ scale: 1 }}
+      transition={{
+        duration: reduced ? 0 : 1.8,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+    >
+      <img
+        src={heroImage}
+        alt="Wedding photography by Third Eye Vision"
+        fetchpriority="high"
+        onError={handleImageError}
+        className="absolute inset-0 h-full w-full object-cover object-center"
       />
+    </motion.div>
 
-      <div className="absolute inset-0 bg-black/35" />
 
-        <div className="absolute inset-0 bg-gradient-to-r from-charcoal-950/95 via-charcoal-950/45 to-transparent" />
+    {/* DESKTOP GRADIENTS */}
+    {/* Overall dark overlay */}
+    <div className="absolute inset-0 -z-10 bg-black/35" />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-transparent to-charcoal-950/20" />
-      
-      <Container className="relative flex min-h-[100svh] items-center pb-28 pt-32 sm:pb-32 sm:pt-36">
-        <div className="w-full max-w-[720px]">
-          <motion.p
-            {...reveal(0.15)}
-            className="mb-4 text-[9px] font-semibold uppercase tracking-[0.38em] text-gold-300 sm:text-[10px]"
+    {/* Dark gradient behind the text at the bottom */}
+    <div className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal-950 via-charcoal-950/50 to-transparent lg:hidden"/>
+
+    {/* Additional left gradient for desktop */}
+    <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-charcoal-950/95 via-charcoal-950/30 to-transparent lg:block"/>
+    <div className="absolute inset-0 -z-10 hidden bg-gradient-to-t from-charcoal-950/95 via-charcoal-950/10 to-transparent lg:block"/>
+
+
+    {/* --------------------------------------- */}
+
+    {/* HERO CONTENT */}
+    <Container className="relative z-10 flex min-h-[100svh] items-end pb-[8rem] pt-36 sm:pb-32 lg:items-center">
+      <div className="w-full max-w-[720px]">
+        <motion.p
+          {...reveal(0.15)}
+          className="mb-4 text-[9px] font-semibold uppercase tracking-[0.38em] text-gold-300 sm:text-[10px]"
+        >
+          Capturing Your
+        </motion.p>
+
+        <motion.h1
+          {...reveal(0.24)}
+          className="mt-5 font-display font-editorial font-medium text-[clamp(3.1rem,8vw,7.1rem)] leading-[0.9] tracking-[-0.045em] text-ivory"
+        >
+          Biggest <br/> Moments
+        </motion.h1>
+
+        <motion.div
+          {...reveal(0.34)}
+          className="mt-3 pl-1 sm:mt-5 sm:pl-3"
+        >
+          <span className="font-script text-[clamp(4rem,10vw,8rem)] leading-[0.9] text-gold-300 drop-shadow-lg">
+            Forever
+          </span>
+        </motion.div>
+
+        <motion.p
+          {...reveal(0.5)}
+          className="mt-4 max-w-[455px] text-[12px] leading-[1.9] text-ivory sm:mt-4 sm:text-sm"
+        >
+          We don&apos;t just capture weddings, we capture
+          emotions, relationships and the little moments
+          that make your story truly yours.
+        </motion.p>
+
+        <motion.div
+          {...reveal(0.62)}
+          className="mt-7 sm:mt-8"
+        >
+          <Button 
+            href="/contact"
+            icon={false}
+            className="group px-5 py-3 text-[9px] sm:px-6"
           >
-            Capturing Your
-          </motion.p>
-
-          <motion.h1
-            {...reveal(0.24)}
-            className="max-w-[680px] font-editorial text-[clamp(3.35rem,8vw,7.1rem)] font-medium leading-[0.84] tracking-[-0.045em] text-ivory-100"
-          >
-            Biggest Moments
-          </motion.h1>
-
-          <motion.div
-            {...reveal(0.34)}
-            className="mt-1 pl-1 sm:mt-5 sm:pl-3"
-          >
-            <span className="font-script text-[clamp(4.1rem,10vw,8rem)] leading-[0.8] text-gold-300 drop-shadow-lg">
-              Forever
-            </span>
-          </motion.div>
-
-          <motion.p
-            {...reveal(0.5)}
-            className="mt-8 max-w-[455px] text-[11px] leading-[1.9] text-ivory-100/70 sm:mt-10 sm:text-[12px]"
-          >
-            We don't just capture weddings, we capture emotions, relationships and the little moments that make your story truly yours.
-          </motion.p>
-
-          <motion.div {...reveal(0.62)} className="mt-7 sm:mt-8">
-            <Button href="/contact" icon={false} className="group px-5 py-3 text-[9px] sm:px-6">
-            <span className='flex items-center sm:gap-2'>
+            <span className="flex items-center gap-2">
               Book Now
-              <ArrowUpRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight
+                size={13}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </span>
-            </Button>
-          </motion.div>
-        </div>
-      </Container>
+          </Button>
+        </motion.div>
+      </div>
+    </Container>
 
-      <motion.div
-        initial={reduced ? false : { opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.85, duration: 0.8 }}
-        className="absolute inset-x-0 bottom-0 border-t border-ivory-100/10 bg-charcoal-950/10 backdrop-blur-[2px]"
+    {/* --------------------------------------- */}
+
+    {/* DESKTOP SCROLL INDICATOR */}
+    <motion.a
+      href="#highlights"
+      aria-label="Scroll down to discover our highlights"
+      initial={reduced ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        delay: reduced ? 0 : 1.05,
+        duration: reduced ? 0 : 0.8,
+      }}
+      className="
+        absolute bottom-5 left-0 right-0 z-20
+        mx-auto w-fit
+        flex flex-col items-center justify-center
+        gap-3 text-center cursor-pointer
+        focus-visible:outline-none
+        focus-visible:ring-2
+        focus-visible:ring-[#D5B56D]
+        focus-visible:rounded-md
+        lg:bottom-10
+      "
+    >
+      {/* Scroll text */}
+      <motion.span
+        className="
+          whitespace-nowrap
+          text-[9px] font-semibold uppercase
+          tracking-[0.32em]
+          text-[#E5CB8B]
+          drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]
+        "
+        animate={
+          reduced ? undefined : { opacity: [0.7, 1, 0.7] }
+        }
+        transition={{
+          duration: 2.2,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
       >
-        <Container className="flex min-h-[58px] items-center justify-between gap-5 py-3 sm:min-h-[64px] sm:py-4">
-          <div className="flex min-w-0 items-center gap-4 overflow-x-auto scrollbar-none sm:gap-8">
-            {services.map(({ label, icon: Icon }) => (
-              <a
-                key={label}
-                href="#services"
-                className="group flex shrink-0 items-center gap-2 text-[8px] font-medium uppercase tracking-[0.08em] text-ivory-100/70 transition-colors hover:text-ivory-100 sm:text-[9px]"
-              >
-                <Icon size={12} strokeWidth={1.35} className="text-ivory-100/80" />
-                <span>{label}</span>
-              </a>
-            ))}
-          </div>
+        Scroll to Discover
+      </motion.span>
 
-          <div className="hidden shrink-0 items-center gap-3 text-[8px] uppercase tracking-[0.22em] text-ivory-100/45 sm:flex">
-            <span>Scroll</span>
-            <span className="h-px w-8 bg-ivory-100/25" />
-          </div>
-        </Container>
-      </motion.div>
-
-      <motion.a
-        href="#highlights"
-        initial={reduced ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.05, duration: 0.8 }}
-        className="absolute right-4 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-3 text-ivory-100/55 sm:flex"
-        aria-label="Scroll to highlights"
+      {/* Double-down arrows */}
+      <motion.span
+        className="flex flex-col items-center -space-y-2"
+        animate={
+          reduced ? undefined : { y: [0, 5, 0] }
+        }
+        transition={{
+          duration: 1.5,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
       >
-        <span className="text-[8px] font-medium uppercase tracking-[0.35em] [writing-mode:vertical-rl]">Scroll</span>
-        <span className="relative h-16 w-px overflow-hidden bg-ivory-100/20">
-          <motion.span
-            className="absolute left-0 top-0 h-1/2 w-full bg-gold-300"
-            animate={reduced ? undefined : { y: ['-100%', '220%'] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+        <svg
+          width="20"
+          height="12"
+          viewBox="0 0 20 12"
+          fill="none"
+          aria-hidden="true"
+          className="block text-[#E5CB8B]"
+        >
+          <path
+            d="M3 2L10 8L17 2"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
-        </span>
-      </motion.a>
+        </svg>
 
-      <div className="pointer-events-none absolute bottom-[76px] right-[11%] hidden h-16 w-16 rounded-full border border-ivory-100/15 lg:block" />
-    </section>
-  )
+        <svg
+          width="20"
+          height="12"
+          viewBox="0 0 20 12"
+          fill="none"
+          aria-hidden="true"
+          className="block text-[#E5CB8B]/55"
+        >
+          <path
+            d="M3 2L10 8L17 2"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </motion.span>
+    </motion.a>
+    
+  </section>
+)
 }

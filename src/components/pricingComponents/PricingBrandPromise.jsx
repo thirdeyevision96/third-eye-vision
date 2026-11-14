@@ -32,7 +32,7 @@ const features = [
   },
 ]
 
-export default function BrandPromise() {
+export default function PricingBrandPromise() {
   return (
     <section className="border-t border-ivory/10 bg-charcoal-950">
       <Container className="py-16 sm:py-20 lg:py-24">

@@ -15,7 +15,8 @@ const highlights = [
     title: 'Experienced Team',
     description: 'Skilled photographers, cinematographers and creatives with years of experience.',
     icon: Users,
-    link: '#home',
+    link: 'https://www.instagram.com/thirdeyevision_by_sunny',
+    // insta - thirdeyevision
   },
   {
     title: 'Advanced Equipment',
@@ -104,12 +105,12 @@ export default function Highlights() {
             </p>
 
             <Button
-              href="/services"
+              href="/gallery"
               variant="outline"
               icon
               className="mt-7 border-charcoal-900/20 bg-transparent !text-charcoal-700/75 hover:border-gold-500 hover:bg-gold-400/10 hover:text-gold-600"
             >
-              Learn More
+              View Our Work
             </Button>
           </motion.div>
 
@@ -144,13 +145,13 @@ export default function Highlights() {
                   {description}
                 </p>
 
-                <Button
+                {/* <Button
                   href={link}
                   variant="outline"
                   icon
                   className="mt-7 border-charcoal-900/20 bg-transparent !text-charcoal-700/75 hover:border-gold-500 hover:bg-gold-400/10 hover:text-gold-600">
                   Explore More
-                  </Button>
+                  </Button> */}
 
                 <span className="absolute bottom-0 left-0 h-px w-0 bg-gold-500 transition-all duration-500 group-hover:w-16" />
               </motion.article>

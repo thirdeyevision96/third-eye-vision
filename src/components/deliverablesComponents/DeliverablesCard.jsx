@@ -62,7 +62,7 @@ const deliveryItems = [
 
 export default function TimelineCard() {
   return (
-    <section className="bg-charcoal-950 text-ivory">
+    <section className="bg-charcoal-950 text-ivory" id='deliveryTimeline'>
       <Container className="py-20 sm:py-24 lg:py-28">
 
         {/* =========================

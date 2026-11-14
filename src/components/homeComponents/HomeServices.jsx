@@ -4,34 +4,36 @@ import Container from '../commonComponents/Container'
 import Button from '../commonComponents/Button'
 import { Link, NavLink } from 'react-router-dom'
 
+import allImages from '../../data/allImages'
+
 const services = [
   {
     title: 'Wedding Photography',
-    image: '/assets/wedding-photography.jpg',
+    image: allImages.homeImages.weddingPhotography || allImages.defaultImages.defaultImage,
     className: 'md:col-span-6 md:row-span-2',
     imagePosition: 'center',
   },
   {
     title: 'Wedding Videography',
-    image: '/assets/wedding-videography.jpg',
+    image: allImages.homeImages.weddingVideography || allImages.defaultImages.defaultImage,
     className: 'md:col-span-6 md:row-span-2',
     imagePosition: 'center',
   },
   {
     title: 'Makeup Studio',
-    image: '/assets/makeup-studio.jpg',
+    image: allImages.homeImages.makeupStudio || allImages.defaultImages.defaultImage,
     className: 'md:col-span-3 md:row-span-2',
     imagePosition: 'center',
   },
   {
     title: 'Pre-Wedding Shoots',
-    image: '/assets/pre-wedding.jpg',
+    image: allImages.homeImages.preWeddingShoots || allImages.defaultImages.defaultImage,
     className: 'md:col-span-6 md:row-span-2',
     imagePosition: 'center',
   },
   {
     title: 'Other Events',
-    image: '/assets/other-events.jpg',
+    image: allImages.homeImages.otherEvents || allImages.defaultImages.defaultImage,
     className: 'md:col-span-3 md:row-span-2',
     imagePosition: 'center',
   },
@@ -52,6 +54,7 @@ const gridReveal = {
     transition: { staggerChildren: 0.1, delayChildren: 0.12 },
   },
 }
+
 
 export default function Services() {
   return (
@@ -105,9 +108,9 @@ export default function Services() {
               ))}
             </ul>
 
-            <NavLink to="/services" className="flex items-center gap-2 text-[9px] sm:text-[10px]">
+            <NavLink to="/package" className="flex items-center gap-2 text-[9px] sm:text-[10px]">
               <Button variant="outline" className="mt-7 border-ivory-100/20 text-ivory-100 hover:border-gold-400 hover:bg-gold-400/10">
-                View All Services
+                View All Packages
               </Button>
             </NavLink>
           </motion.div>
@@ -127,10 +130,14 @@ export default function Services() {
               >
                 <img
                   src={image}
-                  alt=""
+                  alt={title}
                   loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.075]"
-                  style={{ objectPosition: imagePosition }}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = allImages.defaultImages.defaultImage;
+                  }}
+                  style={{ objectPosition: imagePosition || 'center' }}
                 />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/5 transition-all duration-700 group-hover:from-black/85 group-hover:via-black/30" />

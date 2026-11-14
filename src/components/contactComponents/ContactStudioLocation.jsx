@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 
 import Container from '../commonComponents/Container'
-import StudioImage from '../../assets/home-hero.png'
+import allImages from '../../data/allImages'
 
 const services = [
   {
@@ -70,9 +70,13 @@ export default function ContactStudioLocation() {
             className="relative min-h-[360px] overflow-hidden border border-ivory/15"
           >
             <img
-              src={StudioImage}
+              src={allImages.contactImages.contactStudioImage || allImages.defaultImages.defaultImage}
               alt="Third Eye Vision studio"
               className="absolute inset-0 h-full w-full object-cover"
+              onError={(e) => {
+                e.currentTarget.onerror = null
+                e.currentTarget.src = allImages.defaultImages.defaultImage
+              }}    
             />
 
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />

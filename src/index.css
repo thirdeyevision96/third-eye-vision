@@ -109,3 +109,12 @@ a {
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  #home .hero-image {
+    height: 55svh;
+    min-height: 380px;
+    max-height: 600px;
+  }
+}

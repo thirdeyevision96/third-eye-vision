@@ -3,30 +3,32 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import Container from '../commonComponents/Container'
 
+import allImages from '../../data/allImages'
+
 const galleryItems = [
   {
     title: 'Wedding Stories',
-    image: '/assets/wedding-photography.jpg',
+    image: allImages.homeImages.weddingPhotography || allImages.defaultImages.defaultImage,
     alt: 'Indian wedding couple photographed in a cinematic setting',
   },
   {
     title: 'Cinematic Celebrations',
-    image: '/assets/wedding-videography.jpg',
+    image: allImages.homeImages.weddingPhotography || allImages.defaultImages.defaultImage,
     alt: 'Wedding cinematography camera capturing a celebration',
   },
   {
     title: 'Pre-Wedding Moments',
-    image: '/assets/pre-wedding.jpg',
+    image: allImages.homeImages.weddingPhotography || allImages.defaultImages.defaultImage,
     alt: 'Couple during a romantic pre-wedding photo session',
   },
   {
     title: 'Bridal Details',
-    image: '/assets/makeup-studio.jpg',
+    image: allImages.homeImages.weddingPhotography || allImages.defaultImages.defaultImage,
     alt: 'Bride getting ready for her wedding day',
   },
   {
     title: 'Every Celebration',
-    image: '/assets/other-events.jpg',
+    image: allImages.homeImages.weddingPhotography || allImages.defaultImages.defaultImage,
     alt: 'Elegant celebration captured by Third Eye Vision',
   },
 ]
@@ -183,6 +185,11 @@ export default function Gallery() {
                   alt={item.alt}
                   draggable="false"
                   className="h-full w-full select-none object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.055]"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = allImages.defaultImages.defaultImage;
+                  }}
+                  style={{ objectPosition: 'center' }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/10 opacity-80 transition duration-700 group-hover:opacity-95" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">

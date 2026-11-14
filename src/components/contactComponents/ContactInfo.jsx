@@ -75,7 +75,8 @@ export default function ContactInfo() {
       className="lg:pt-3"
     >
       {/* Heading */}
-      <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-gold-400">
+      <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-gold-400"
+      >
         REACH OUT
       </p>
 

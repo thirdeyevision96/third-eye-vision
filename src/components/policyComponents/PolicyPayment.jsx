@@ -80,7 +80,7 @@ export default function DeliverablesPayment() {
   const reduceMotion = useReducedMotion()
 
   return (
-    <section className="relative overflow-hidden bg-ivory-100 py-16 text-charcoal-900 sm:py-20 lg:py-24">
+    <section id="paymentJourney" className="relative overflow-hidden bg-ivory-100 py-16 text-charcoal-900 sm:py-20 lg:py-24">
 
       {/* Background decoration */}
       <div className="pointer-events-none absolute -right-40 top-20 h-[400px] w-[400px] rounded-full bg-gold-400/[0.035] blur-3xl" />

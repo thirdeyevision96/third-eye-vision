@@ -7,12 +7,13 @@ import Preloader from "./components/commonComponents/Preloader";
 
 import HomePage from "./components/allPagesComponents/HomePage";
 import AboutPage from "./components/allPagesComponents/AboutPage";
-import ServicesPage from "./components/allPagesComponents/ServicesPage";
+import PricingPage from "./components/allPagesComponents/PricingPage";
 import PolicyPage from './components/allPagesComponents/PolicyPage';
 import DeliverablesPage from "./components/allPagesComponents/DeliverablesPage";
 import GalleryPage from './components/allPagesComponents/GalleryPage';
 import ContactPage from './components/allPagesComponents/ContactPage';
 import OwnPackagePage from './components/allPagesComponents/OwnPackagePage';
+import PackagePage from './components/allPagesComponents/PackagePage';
 
 
 function PageTransition() {
@@ -61,8 +62,13 @@ function PageTransition() {
           />
 
           <Route
-            path="/services"
-            element={<ServicesPage />}
+            path="/package"
+            element={<PackagePage />}
+          />
+
+          <Route
+            path="/pricing"
+            element={<PricingPage />}
           />
 
           <Route

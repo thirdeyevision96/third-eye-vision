@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
+import allImages from '../../data/allImages'
 
 export default function ServiceCard({
   number,
@@ -52,7 +53,7 @@ export default function ServiceCard({
       <div className="relative h-56 overflow-hidden">
 
         <img
-          src={image}
+          src={image || allImages.defaultImages.defaultImage}
           alt={title}
           className="
             h-full
@@ -63,6 +64,10 @@ export default function ServiceCard({
             ease-out
             group-hover:scale-[1.06]
           "
+          onError={(e) => {
+          e.currentTarget.onerror = null
+          e.currentTarget.src = allImages.defaultImages.defaultImage
+        }}
         />
 
         {/* Image overlay */}
@@ -116,7 +121,7 @@ export default function ServiceCard({
 
 
         {/* NUMBER */}
-        {/* <span
+        <span
           className="
             block
             font-display
@@ -126,7 +131,7 @@ export default function ServiceCard({
           "
         >
           {number}
-        </span> */}
+        </span>
 
 
         {/* TITLE */}
@@ -208,7 +213,7 @@ export default function ServiceCard({
             hover:text-gold-600
           "
         >
-          <span>Explore More</span>
+          <span>View our work</span>
 
           <ArrowUpRight
             size={14}
