@@ -141,7 +141,7 @@ export default function OfferZone() {
             "
           >
             <NavLink
-              to="/services"
+              to="/packages"
               className="
               group inline-flex items-center justify-center gap-3
                 border border-[#B99252]

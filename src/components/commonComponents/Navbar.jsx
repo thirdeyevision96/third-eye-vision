@@ -10,7 +10,7 @@ import Logo from "../../assets/tev-logo.png";
 const links = [
   { name: "Home", path: "/" },
   { name: "About Us", path: "/about" },
-  { name: "Package", path: "/package" },
+  { name: "Packages", path: "/packages" },
   { name: "Gallery", path: "/gallery" },
   { name: "Deliverables", path: "/deliverables" },
   { name: "Pricing", path: "/pricing" },

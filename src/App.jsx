@@ -62,7 +62,7 @@ function PageTransition() {
           />
 
           <Route
-            path="/package"
+            path="/packages"
             element={<PackagePage />}
           />
 
