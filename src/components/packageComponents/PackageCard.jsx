@@ -51,6 +51,10 @@ export default function PackageCard({
               {name}
             </p>
 
+            <span className=" bottom-5 left-6 text-[#F6EBD2] text-[10px] tracking-[0.2em] uppercase">
+              {coverage}
+            </span>
+
             <p className="text-[#C5A46D] text-sm mt-1 ">
               {price}
             </p>
@@ -186,9 +190,7 @@ const enquiryWhatsAppLink = `https://wa.me/${enquiryWhatsAppNumber}?text=${encod
           {number}
         </span>
 
-        <span className="absolute bottom-5 left-6 text-[#F6EBD2] text-[10px] tracking-[0.3em] uppercase">
-          {coverage}
-        </span>
+        
       </div>
 
       {/* Details */}
@@ -198,8 +200,12 @@ const enquiryWhatsAppLink = `https://wa.me/${enquiryWhatsAppNumber}?text=${encod
           {category}
         </p>
 
-        <h2 className="font-serif text-2xl md:text-3xl text-[#F6EBD2] mb-3">
+        <h2 className="font-serif text-2xl md:text-3xl text-[#F6EBD2] mb-2">
           {name}
+        </h2>
+
+        <h2 className="mb-5 left-6 text-[#F6EBD2] text-[12px] tracking-[0.1em] uppercase">
+          {coverage}
         </h2>
 
         <p className="text-[#D8D0C1]/65 text-xs leading-7 mb-6">
