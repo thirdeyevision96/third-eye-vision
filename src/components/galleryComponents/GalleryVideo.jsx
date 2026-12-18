@@ -8,7 +8,7 @@ export default function GalleryVideo() {
   const reduceMotion = useReducedMotion()
 
   // Replace this URL with your selected YouTube video
-  const videoUrl = 'https://www.youtube.com/watch?v=_oDWnQbmemE&list=PLXvZptxMNPyA&index=1'
+  const videoUrl = 'https://youtu.be/hKHdBLIYOQk'
 
   const [playing, setPlaying] = useState(false)
 

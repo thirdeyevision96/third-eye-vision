@@ -9,8 +9,8 @@ import allImages from '../data/allImages'
 export const pricing = [
   {
     number: '01',
-    title: 'Traditional Photography + Videography',
-    price: '₹10,000',
+    title: 'Traditional Photography & Videography',
+    price: '₹10,000 / Function',
     image: `${allImages.pricingImages.traditionalPhotographyVideography}`,
     icon: Camera,
     description:
@@ -20,7 +20,7 @@ export const pricing = [
   {
     number: '02',
     title: 'Candid Photography',
-    price: '₹7,000',
+    price: '₹7,000 / Function',
     image: `${allImages.pricingImages.candidPhotography}`,
     icon: Camera,
     description:
@@ -30,7 +30,7 @@ export const pricing = [
   {
     number: '03',
     title: 'Cinematography',
-    price: '₹12,000',
+    price: '₹12,000 / Function',
     image: `${allImages.pricingImages.cinematography}`,
     icon: Clapperboard,
     description:
@@ -39,8 +39,8 @@ export const pricing = [
 
   {
     number: '04',
-    title: 'Candid + Cinematography',
-    price: '₹15,000',
+    title: 'Candid & Cinematography',
+    price: '₹15,000 / Function',
     image: `${allImages.pricingImages.candidPlusCinematography}`,
     icon: Camera,
     description:
@@ -50,7 +50,7 @@ export const pricing = [
   {
     number: '05',
     title: 'Aerial Drone Coverage',
-    price: '₹3,000',
+    price: '₹3,000 / Function',
     image: `${allImages.pricingImages.aerialDroneCoverage}`,
     icon: Plane,
     description:
@@ -60,7 +60,7 @@ export const pricing = [
   {
     number: '06',
     title: 'FPV Drone Cinematography',
-    price: '₹6,000',
+    price: '₹6,000 / Function',
     image: `${allImages.pricingImages.fpvDroneCinematography}`,
     icon: Plane,
     description:
@@ -70,7 +70,7 @@ export const pricing = [
   {
     number: '07',
     title: 'Instant Mobile Reels',
-    price: '₹5,000',
+    price: '₹5,000 / Function',
     image: `${allImages.pricingImages.instantMobileReels}`,
     icon: Smartphone,
     description:
@@ -80,7 +80,7 @@ export const pricing = [
   {
     number: '08',
     title: 'Pre-Wedding Shoots',
-    price: '₹20,000',
+    price: '₹20,000 / Shoot',
     image: `${allImages.pricingImages.preWeddingShoots}`,
     icon: Camera,
     description:

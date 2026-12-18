@@ -14,6 +14,7 @@ import GalleryPage from './components/allPagesComponents/GalleryPage';
 import ContactPage from './components/allPagesComponents/ContactPage';
 import OwnPackagePage from './components/allPagesComponents/OwnPackagePage';
 import PackagePage from './components/allPagesComponents/PackagePage';
+import DisableDevTools from './components/commonComponents/DisableDevTools';
 
 
 function PageTransition() {
@@ -27,9 +28,10 @@ function PageTransition() {
       behavior: 'instant',
     })
   }, [location.pathname])
-
+  
   return (
     <AnimatePresence mode="wait">
+      {/* <DisableDevTools /> */}
       <motion.div
         key={location.pathname}
         initial={{
@@ -51,6 +53,7 @@ function PageTransition() {
         className="min-h-screen"
       >
         <Routes location={location}>
+
           <Route
             path="/"
             element={<HomePage />}

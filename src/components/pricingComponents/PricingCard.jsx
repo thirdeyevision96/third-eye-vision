@@ -171,9 +171,9 @@ export default function ServiceCard({
         >
           <span>{price}</span>
 
-          <span className="ml-1 text-ivory/50">
+          {/* <span className="ml-1 text-ivory/50">
             / Function
-          </span>
+          </span> */}
         </div>
 
 
@@ -193,8 +193,8 @@ export default function ServiceCard({
 
 
         {/* EXPLORE MORE */}
-        <a
-          href="#contact"
+        {/* <a
+          href="/gallery"
           className="
             group/explore
             mx-auto
@@ -226,7 +226,7 @@ export default function ServiceCard({
               group-hover/explore:-translate-y-0.5
             "
           />
-        </a>
+        </a> */}
 
       </div>
 

@@ -15,8 +15,8 @@ const cloudinaryFolders = {
             homeHeroImagesURL: `${imageURL}/home-images/home-hero-images/`,
             imagesName: {
                 mobileHomeHeroImage: 'mobile-home-hero-image.png',
-                tabletHomeHeroImage: 'tablet-home-hero-images.png', 
-                laptopHomeHeroImage: 'laptop-home-hero-image.jpg',
+                tabletHomeHeroImage: 'tablet-home-hero-image.png', 
+                laptopHomeHeroImage: 'laptop-home-hero-image.png',
             }
         },
         servicesImages: {
